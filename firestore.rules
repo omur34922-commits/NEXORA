@@ -2,19 +2,35 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
     match /users/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      // Client may create a basic profile but cannot set privileged fields.
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
       allow create: if signedIn() && request.auth.uid == uid
-        && !request.resource.data.keys().hasAny(['admin','suspended','suspendedBy']);
-      allow update: if signedIn() && request.auth.uid == uid
-        && !request.resource.data.diff(resource.data).affectedKeys()
-          .hasAny(['admin','suspended','suspendedBy','currency','inventory']);
+        && !request.resource.data.keys().hasAny(['admin','suspended','suspendedBy','suspendedAt','currency','inventory']);
+      allow update: if (signedIn() && request.auth.uid == uid
+          && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['admin','suspended','suspendedBy','suspendedAt','currency','inventory']))
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['suspended','suspendedBy','suspendedAt']));
       allow delete: if false;
     }
-    match /adminAudit/{doc} { allow read, write: if false; }
-    match /adminConfig/{doc} { allow read, write: if false; }
-    match /announcements/{doc} { allow read: if true; allow write: if false; }
-    match /{document=**} { allow read, write: if false; }
+
+    match /adminConfig/{doc} {
+      allow read, write: if isAdmin();
+    }
+    match /adminAudit/{doc} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+    match /announcements/{doc} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
   }
 }
