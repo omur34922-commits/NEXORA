@@ -1,0 +1,21 @@
+ADMIN PANEL & BACKEND SECURITY DESIGN
+=====================================
+
+Admin dashboard capabilities planned:
+- Player search/profile/status, suspend/unsuspend, report review
+- Match configuration, map rotation, event announcements
+- Server-side reward grants and inventory moderation
+- Audit log for every privileged action
+
+Not implemented in this starter:
+- No admin UI, no ban endpoint, no reward endpoint, no deployed server.
+
+Required secure implementation:
+1. Firebase Authentication identifies the user.
+2. Trusted backend verifies Firebase ID token.
+3. Backend checks Firebase custom claim: admin == true.
+4. Only backend service account (never shipped in client) can grant admin claims.
+5. Backend validates every action and writes audit records.
+6. Firestore client rules deny access to admin collections; only trusted backend accesses them.
+
+Never add a client-side `isAdmin` flag as authorization.
