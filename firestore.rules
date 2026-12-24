@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      // Client may create a basic profile but cannot set privileged fields.
+      allow create: if signedIn() && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny(['admin','suspended','suspendedBy']);
+      allow update: if signedIn() && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['admin','suspended','suspendedBy','currency','inventory']);
+      allow delete: if false;
+    }
+    match /adminAudit/{doc} { allow read, write: if false; }
+    match /adminConfig/{doc} { allow read, write: if false; }
+    match /announcements/{doc} { allow read: if true; allow write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
