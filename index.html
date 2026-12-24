@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXORA Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="wrap">
+<header><div><div class="tag">NEXORA CONTROL</div><h1>Admin Dashboard</h1><p>Player operations · Match settings · Announcements</p></div><button id="logout" class="secondary hidden">Sign out</button></header>
+<section id="login" class="panel"><h2>Admin sign in</h2><p>Use an account already granted the Firebase <code>admin</code> custom claim.</p><label>Email<input id="email" type="email" autocomplete="username"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label><button id="signin">Sign in</button><p id="loginMsg" class="msg"></p></section>
+<section id="dashboard" class="hidden">
+<div class="cards"><article class="panel"><h3>Player moderation</h3><label>Player UID<input id="playerUid" placeholder="Firebase user UID"></label><div class="actions"><button id="search">Search player</button><button id="suspend" class="danger">Suspend</button><button id="unsuspend" class="secondary">Unsuspend</button></div><pre id="playerResult">No player selected.</pre></article>
+<article class="panel"><h3>Match configuration</h3><label>Map ID<input id="mapId" placeholder="e.g. nexora_island"></label><label>Max players<input id="maxPlayers" type="number" min="2" max="100" value="50"></label><button id="saveMatch">Save match settings</button></article>
+<article class="panel"><h3>Event announcement</h3><label>Title<input id="eventTitle" maxlength="80"></label><label>Message<textarea id="eventMessage" maxlength="500"></textarea></label><button id="publish">Publish announcement</button></article></div>
+<article class="panel"><h3>Recent admin activity</h3><button id="refreshAudit" class="secondary">Refresh audit log</button><pre id="auditResult">No activity loaded.</pre></article>
+<p id="appMsg" class="msg"></p>
+</section></main><script type="module" src="app.js"></script></body></html>
