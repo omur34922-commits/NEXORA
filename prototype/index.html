@@ -1,1 +1,48 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b18"><title>NEXORA Battle Royale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="profile"><div class="avatar">N</div><div><b>NEXORA_Gamer</b><small>Lv. 01 · Rookie</small></div></div>
+    <div class="wallet"><span>🪙 <b id="coins">1500</b></span><span>💎 <b>100</b> ＋</span></div>
+    <div class="brand">NE<span>X</span>ORA<small>BATTLE ROYALE</small></div>
+    <button class="gear" id="settings">⚙</button>
+  </header>
+  <main id="lobby">
+    <aside class="left-menu">
+      <div class="promo"><b>NEXORA</b><strong>RISE TO<br>THE TOP</strong><small>SEASON ZERO</small></div>
+      <button data-panel="STORE">🛒 STORE</button><button data-panel="LUCK ROYALE">🎁 LUCK ROYALE</button><button data-panel="BOOYAH PASS">🏆 BOOYAH PASS</button><button data-panel="MISSIONS">☷ MISSIONS</button><button data-panel="EVENTS">▦ EVENTS</button>
+    </aside>
+    <section class="hero-scene">
+      <div class="skyline"><div class="tower"><span>N</span></div><div class="sun"></div></div>
+      <div class="island"></div><div class="platform"></div>
+      <div class="hero"><div class="hair"></div><div class="head"><i></i></div><div class="body"><b>N</b></div><div class="arm a1"></div><div class="arm a2"></div><div class="leg l1"></div><div class="leg l2"></div></div>
+      <div class="pet">🐺</div>
+      <div class="hero-label">NEXORA · ORIGINAL OPERATIVE</div>
+    </section>
+    <aside class="friends"><b>FRIENDS <span>＋</span></b><div>🟢 No friends online</div><button id="invite">＋ INVITE</button></aside>
+    <div class="chat">▣ <span>[World] Welcome to NEXORA! Team up and survive.</span></div>
+    <nav class="bottom-nav"><button data-panel="VAULT">▣ VAULT</button><button data-panel="WEAPON">⌁ WEAPON</button><button data-panel="PRESET">♙ PRESET</button><button data-panel="LAB">△ LAB</button></nav>
+    <section class="match">
+      <div class="map-card"><b>NEW MAP · SOLARA</b><small>Island Training Grounds</small></div>
+      <div class="mode"><div><small>SELECTED MODE</small><b>BR · TRAINING</b><span>Solo · Beginner</span></div><button id="mode">CHANGE</button></div>
+      <button class="start" id="start">START MATCH <small>▶</small></button>
+    </section>
+  </main>
+  <section id="game" class="hidden">
+    <canvas id="world"></canvas>
+    <div class="hud"><button id="exit">✕ EXIT</button><div class="status">NEXORA TRAINING · <span id="hp">HP 100</span></div><div class="kills" id="kills">ELIMINATIONS 0</div></div>
+    <div class="crosshair">＋</div><div class="hint" id="hint">Move with left pad · Aim and fire with right side</div>
+    <div class="joystick" id="stick"><div class="stick-knob" id="knob"></div></div>
+    <button class="fire" id="fire">FIRE</button><button class="reload" id="reload">↻</button>
+    <div class="weapon-label">NXR-01 · AMMO <span id="ammo">30</span>/∞</div>
+  </section>
+  <div id="modal" class="modal hidden"><div class="modal-box"><button class="close" id="close">✕</button><h2 id="modalTitle">NEXORA</h2><p id="modalText">Coming soon.</p><button id="modalOk">OK</button></div></div>
+</div>
+<script src="game.js"></script>
+</body></html>
