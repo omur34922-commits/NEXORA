@@ -7,7 +7,7 @@ const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app)
 const $=id=>document.getElementById(id);
 let activeUser=null;
 function message(s){$("appMsg").textContent=s}
-function fail(e){message(e?.message||String(e))}
+function fail(e){console.error("NEXORA admin error:",e);message("Error code: "+(e?.code||"unknown")+" | Message: "+(e?.message||String(e)))}
 async function audit(action,target,details={}) {
   await addDoc(collection(db,"adminAudit"),{actor:activeUser.uid,action,target,details,createdAt:serverTimestamp()});
 }
