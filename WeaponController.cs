@@ -1,34 +1,16 @@
 using UnityEngine;
-
-namespace NEXORA.Player
-{
-    public class WeaponController : MonoBehaviour
-    {
-        [SerializeField] Camera aimCamera;
-        [SerializeField] float damage = 20f;
-        [SerializeField] float range = 150f;
-        [SerializeField] float shotsPerSecond = 5f;
-        [SerializeField] LayerMask hitMask = ~0;
-        float nextShotTime;
-
-        void Update()
-        {
-            if (Input.GetButton("Fire1") && Time.time >= nextShotTime)
-            {
-                nextShotTime = Time.time + 1f / Mathf.Max(0.1f, shotsPerSecond);
-                FireLocalPrototype();
-            }
-        }
-
-        void FireLocalPrototype()
-        {
-            if (!aimCamera) return;
-            if (Physics.Raycast(aimCamera.transform.position, aimCamera.transform.forward,
-                out RaycastHit hit, range, hitMask))
-            {
-                var health = hit.collider.GetComponentInParent<PlayerHealth>();
-                if (health) health.ApplyValidatedDamage(damage);
-            }
-        }
-    }
+public class WeaponController:MonoBehaviour{
+ public Camera aimCamera; public float range=120f, damage=25f, fireRate=.22f; float nextShot;
+ void Update(){
+ bool fire=MobileControls.Fire;
+#if UNITY_EDITOR || UNITY_STANDALONE
+ fire|=Input.GetButton("Fire1");
+#endif
+ if(fire&&Time.time>=nextShot){nextShot=Time.time+fireRate; Shoot();}
+ }
+ void Shoot(){if(!aimCamera)aimCamera=Camera.main; if(!aimCamera)return;
+ RaycastHit hit;if(Physics.Raycast(aimCamera.transform.position,aimCamera.transform.forward,out hit,range)){
+ var h=hit.collider.GetComponentInParent<PlayerHealth>(); if(h)h.TakeDamage(damage);
+ Debug.DrawLine(aimCamera.transform.position,hit.point,Color.red,1f);
+ }}
 }
